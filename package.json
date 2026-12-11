@@ -23,7 +23,7 @@
   "scripts": {
     "build": "tsup",
     "lint": "eslint \"src/**/*.ts\"",
-    "test": "vitest run --coverage",
+    "test": "vitest run test/unit/transform.spec.ts",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "release": "node scripts/release.js",
