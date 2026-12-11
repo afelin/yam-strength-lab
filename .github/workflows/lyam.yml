@@ -1,0 +1,25 @@
+# lyam, file 2 of 2: gives the verdict on each pull request once lyam-tests.yml has run. No key: GitHub Actions vouches
+# for it. It runs the copy of this file on your default branch and never runs the pull request's code.
+name: lyam
+on:
+  workflow_run:
+    workflows: [lyam-tests]
+    types: [completed]
+permissions: {}
+concurrency:
+  group: lyam-${{ github.event.workflow_run.head_repository.id }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+jobs:
+  verdict:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.path == '.github/workflows/lyam-tests.yml'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+      pull-requests: write
+    steps:
+      - uses: afelin/yam-strength-lab/action@e6fff16e2a03f53b5e6cbdfec11b927f950119f4
+        with:
+          mode: verdict
+          settings: ${{ vars.LYAM }}
